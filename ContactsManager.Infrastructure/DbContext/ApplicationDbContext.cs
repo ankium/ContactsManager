@@ -47,7 +47,10 @@ namespace Entities
                 .HasColumnType("varchar(8)")
                 .HasDefaultValue("ABC12345");
 
-            modelBuilder.Entity<Person>().HasCheckConstraint("CHK_TIN", "LEN(TaxIdentificationNumber) = 8");
+            //modelBuilder.Entity<Person>().HasCheckConstraint("CHK_TIN", "LEN(TaxIdentificationNumber) = 8");
+
+            modelBuilder.Entity<Person>().ToTable(tableBuilder =>
+                tableBuilder.HasCheckConstraint("CHK_TIN", "LEN(TaxIdentificationNumber) = 8"));
 
             //modelBuilder.Entity<Person>(entity => { 
             //    entity.HasOne<Country>(c => c.Country)
