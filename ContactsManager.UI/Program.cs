@@ -56,7 +56,12 @@ try
     app.UseStaticFiles();
     // 启用结构化 HTTP 请求日志中间件（建议放在 UseRouting 之前）
     app.UseSerilogRequestLogging();
+
+    // Reading Identity Cookies
+    app.UseAuthentication();
+    // Identifying action method based route
     app.UseRouting();
+    // Execute the filter pipiline (action+filters)
     app.MapControllers();
 
     app.Run();
