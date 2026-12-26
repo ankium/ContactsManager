@@ -8,6 +8,7 @@ using Repositories;
 using ContactsManager.Core.Domain.IdentityEntities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CRUDExample
 {
@@ -60,6 +61,20 @@ namespace CRUDExample
                 .AddDefaultTokenProviders()
                 .AddUserStore<UserStore<ApplicationUser, ApplicationRole, ApplicationDbContext, Guid>>()
                 .AddRoleStore<RoleStore<ApplicationRole, ApplicationDbContext, Guid>>();
+
+            // 配置仅登录用户可以访问的全局授权策略
+            services.AddAuthorization(option =>
+            {
+                option.FallbackPolicy = new AuthorizationPolicyBuilder()
+                    .RequireAuthenticatedUser()
+                    .Build();
+            });
+
+            // 配置应用程序 Cookie 的登录路径
+            services.ConfigureApplicationCookie(option =>
+            {
+                option.LoginPath = "/Account/Login";
+            });
 
             services.AddHttpLogging(options =>
             {

@@ -3,7 +3,7 @@ using ServiceContracts;
 
 namespace CRUDExample.Controllers
 {
-    [Route("controller")]
+    [Route("[controller]")]
     public class CountriesController : Controller
     {
         private readonly ICountriesUploaderService _countriesUploaderService;
@@ -13,14 +13,14 @@ namespace CRUDExample.Controllers
         }
 
         [HttpGet]
-        [Route("action")]
+        [Route("[action]")]
         public IActionResult UploadFromExcel()
         {
             return View();
         }
 
         [HttpPost]
-        [Route("action")]
+        [Route("[action]")]
         public async Task<IActionResult> UploadFromExcel(IFormFile excelFile)
         {
             if (excelFile == null || excelFile.Length == 0)

@@ -57,10 +57,13 @@ try
     // 启用结构化 HTTP 请求日志中间件（建议放在 UseRouting 之前）
     app.UseSerilogRequestLogging();
 
-    // Reading Identity Cookies
-    app.UseAuthentication();
+
     // Identifying action method based route
     app.UseRouting();
+    // Reading Identity Cookies
+    app.UseAuthentication();
+    // Enabling Authorization for the authenticated users
+    app.UseAuthorization();
     // Execute the filter pipiline (action+filters)
     app.MapControllers();
 
