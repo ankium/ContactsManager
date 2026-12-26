@@ -95,5 +95,15 @@ namespace ContactsManager.UI.Controllers
             //return RedirectToAction(nameof(PersonsController.Index), "Persons");
             return RedirectToAction(nameof(Login));
         }
+
+        public async Task<IActionResult> IsEmailValid(string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user != null)
+            {
+                return Json($"Email {email} is already in use.");
+            }
+            return Json(true);
+        }
     }
 }

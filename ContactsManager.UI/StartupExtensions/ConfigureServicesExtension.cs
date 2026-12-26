@@ -56,6 +56,7 @@ namespace CRUDExample
                 option.Password.RequireLowercase = false;
                 option.Password.RequireDigit = false;
                 option.Password.RequiredUniqueChars = 3;
+                option.User.RequireUniqueEmail = true;
             })
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders()

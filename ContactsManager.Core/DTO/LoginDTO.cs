@@ -14,6 +14,6 @@ namespace ContactsManager.Core.DTO
 
         [Required(ErrorMessage = "Password is required")]
         [DataType(DataType.Password)]
-        public string Password { get; set; }  
+        public string Password { get; set; }
     }
 }

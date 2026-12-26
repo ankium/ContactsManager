@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
@@ -12,6 +13,7 @@ namespace ContactsManager.Core.DTO
 
         [Required(ErrorMessage = "Email is required")]
         [EmailAddress(ErrorMessage = "Invalid email format")]
+        [Remote(action: "IsEmailValid", controller: "Account", ErrorMessage = "Email is not valid")]
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Phone is required")]
