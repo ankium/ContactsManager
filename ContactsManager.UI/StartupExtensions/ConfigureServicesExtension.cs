@@ -63,12 +63,22 @@ namespace CRUDExample
                 .AddUserStore<UserStore<ApplicationUser, ApplicationRole, ApplicationDbContext, Guid>>()
                 .AddRoleStore<RoleStore<ApplicationRole, ApplicationDbContext, Guid>>();
 
-            // 配置仅登录用户可以访问的全局授权策略
+            // 配置全局授权策略
             services.AddAuthorization(option =>
             {
                 option.FallbackPolicy = new AuthorizationPolicyBuilder()
                     .RequireAuthenticatedUser()
                     .Build();
+                option.AddPolicy("NotAuthorized", policy => policy.RequireAssertion(context =>
+                {
+                    // Check if the user is authenticated
+                    if (!context.User.Identity.IsAuthenticated)
+                    {
+                        return true; // User is not authenticated, allow access to NotAuthorized policy
+                    }
+                    // User is authenticated, deny access to NotAuthorized policy
+                    return false;
+                }));
             });
 
             // 配置应用程序 Cookie 的登录路径
