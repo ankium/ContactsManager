@@ -66,7 +66,13 @@ try
     app.UseAuthorization();
     // Execute the filter pipiline (action+filters)
     app.MapControllers();
+    // Configure the default route for MVC controllers
     app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
+    // Configure the route for areas
+    app.MapControllerRoute(
+        name: "areas",
+        pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
+    );
     app.Run();
 }
 catch (Exception ex)
