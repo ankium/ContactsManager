@@ -66,7 +66,7 @@ try
     app.UseAuthorization();
     // Execute the filter pipiline (action+filters)
     app.MapControllers();
-
+    app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
     app.Run();
 }
 catch (Exception ex)
