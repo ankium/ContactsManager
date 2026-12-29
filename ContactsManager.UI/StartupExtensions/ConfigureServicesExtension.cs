@@ -9,6 +9,7 @@ using ContactsManager.Core.Domain.IdentityEntities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CRUDExample
 {
@@ -38,6 +39,8 @@ namespace CRUDExample
             {
                 // Add global action filter for response headers
                 options.Filters.Add(new ResponseHeaderActionFilterFactory("My-Key-From-Global", "My-Value-From-Global", 2));
+                // Add global action filter for antiforgery token validation
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
             });
 
             // Add DbContext with SQL Server provider

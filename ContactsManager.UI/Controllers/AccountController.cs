@@ -31,6 +31,7 @@ namespace ContactsManager.UI.Controllers
 
         [HttpPost]
         [Authorize("NotAuthorized")]
+        //[ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterDTO model)
         {
             if (!ModelState.IsValid)
@@ -62,6 +63,12 @@ namespace ContactsManager.UI.Controllers
                 }
                 else
                 {
+                    // Create 'User' role if it doesn't exist
+                    if (await _roleManager.FindByNameAsync(UserTypeOptions.User.ToString()) is null)
+                    {
+                        ApplicationRole role = new ApplicationRole() { Name = UserTypeOptions.User.ToString() };
+                        await _roleManager.CreateAsync(role);
+                    }
                     // Add the new user into 'User' role
                     await _userManager.AddToRoleAsync(user, UserTypeOptions.User.ToString());
                 }
