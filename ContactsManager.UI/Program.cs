@@ -52,6 +52,10 @@ try
         Rotativa.AspNetCore.RotativaConfiguration.Setup(builder.Environment.WebRootPath, "Rotativa");
     }
 
+    // Configure the HSTS middleware and HTTPS redirection
+    app.UseHsts();
+    app.UseHttpsRedirection();
+
     app.UseHttpLogging();
     app.UseStaticFiles();
     // 启用结构化 HTTP 请求日志中间件（建议放在 UseRouting 之前）
